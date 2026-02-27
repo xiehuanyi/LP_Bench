@@ -1,0 +1,32 @@
+# EGTP Default Configuration  (universal fallback)
+# ─────────────────────────────────────────────────────────────────
+# NOTE: prefer model-family-specific configs when available:
+#   configs/llama.yaml  – LLaMA-3.2-*   
+#   configs/qwen.yaml   – Qwen2.5-*     
+# ─────────────────────────────────────────────────────────────────
+
+seed: 42
+
+# Feature extraction
+prompt_prefix_k: 4
+extractor_batch_size: 64
+
+# Soft label regression head
+num_bins: 20
+lambda_val: 0.95
+
+# Training (fallback; see family-specific configs)
+epochs: 200
+batch_size: 256
+lr: 2.0e-5
+weight_decay: 0.0
+patience: 200
+
+# Backbone
+torch_dtype: "bfloat16"
+device: "auto"
+
+# I/O
+output_dir: "outputs/default_run"
+save_best_checkpoint: true
+checkpoint_filename: "best_head.pt"

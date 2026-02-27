@@ -1,0 +1,29 @@
+# EGTP Configuration – LLaMA family
+# Applies to: Llama-3.2-1B-Instruct, Llama-3.2-3B-Instruct
+# ─────────────────────────────────────────────────────────────────
+
+seed: 42
+
+# ── Feature Extraction ────────────────────────────────────────────
+prompt_prefix_k: 4
+extractor_batch_size: 64
+
+# ── Soft Label Regression Head ────────────────────────────────────
+num_bins: 20
+lambda_val: 0.95
+
+# ── Training ──────────────────────────────────────────────────────
+epochs: 10
+batch_size: 256
+lr: 2.0e-5
+weight_decay: 0.0
+patience: 10
+
+# ── Backbone ──────────────────────────────────────────────────────
+torch_dtype: "bfloat16"
+device: "auto"
+
+# ── I/O ───────────────────────────────────────────────────────────
+output_dir: "outputs/llama"
+save_best_checkpoint: true
+checkpoint_filename: "best_head.pt"
